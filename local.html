@@ -164,7 +164,6 @@
             cursor: pointer;
         }
 
-        /* GALLERY MODAL */
         .modal {
             display: none;
             position: fixed;
@@ -339,7 +338,6 @@
     <div id="localGrid" class="vehicle-grid">Loading...</div>
 </div>
 
-<!-- GALLERY MODAL WITH MULTIPLE IMAGES -->
 <div id="carModal" class="modal">
     <div class="modal-content">
         <span class="close-modal">&times;</span>
@@ -379,7 +377,7 @@
 
 <script>
     // ============================================
-    // COMPLETE VEHICLE DATA WITH MULTIPLE IMAGES
+    // LOCAL CARS DATA - DIRECTLY IN CODE (NO localStorage ISSUES)
     // ============================================
     
     let vehicles = [];
@@ -387,173 +385,130 @@
     let currentImageIndex = 0;
     let currentCarId = null;
 
-    function getDefaultVehicles() {
-        return [
-            // ============================================
-            // TOYOTA AXIO 2015
-            // ============================================
-            { 
-                id: 1, 
-                name: "Toyota Axio 2015 Newshape", 
-                price: "KES 1,400,000", 
-                meta: "2015 · 90,000 km · 1500cc · G Grade", 
-                type: "local", 
-                icon: "fa-car",
-                images: [
-                    "images/toyota-axio/main.jpeg",
-                    "images/toyota-axio/front.jpeg",
-                    "images/toyota-axio/interior.jpeg",
-                    "images/toyota-axio/back.jpeg",
-                    "images/toyota-axio/side.jpeg",
-                    "images/toyota-axio/steering.jpeg",
-                    "images/toyota-axio/boot.jpeg",
-                    "images/toyota-axio/side-right.jpeg",
-                    "images/toyota-axio/side-left.jpeg",
-                    "images/toyota-axio/interior-front.jpeg"
-                ],
-                imageCaptions: [
-                    "Dashboard - Low Mileage 90k km",
-                    "Front View - Clean Exterior",
-                    "Interior - Well Maintained",
-                    "Rear View - No Accidents",
-                    "Side Profile - Straight Body",
-                    "Engine - 1500cc Smooth"
-                    
-                ]
-            },
-            // ============================================
-            // TOYOTA PRADO LC4 2007
-            // ============================================
-            { 
-                id: 2, 
-                name: "Toyota Prado LC4", 
-                price: "KES 2,500,000", 
-                meta: "2007 · 3,000cc · Leather Interior · 4WD", 
-                type: "local", 
-                icon: "fa-truck",
-                images: [
-                    "images/toyota-prado/front.jpeg",
-                    "images/toyota-prado/frontinterior.jpeg",
-                    "images/toyota-prado/rare.jpeg",
-                    "images/toyota-prado/side.jpeg",
-                    "images/toyota-prado/rareinterior.jpeg",
-                    "images/toyota-prado/engine.jpeg",
-                    "images/toyota-prado/boot.jpeg",
-                    "images/toyota-prado/side1.jpeg",
-                    "images/toyota-prado/frontside.jpeg",
-                    "images/toyota-prado/dashboard.jpeg"
-                ],
-                imageCaptions: [
-                    "Front View - Classic Design",
-                    "Leather Interior - Premium Feel",
-                    "Rear View - Spacious Boot",
-                    "Side Profile - Strong Presence",
-                    "Leather Seats - Original Condition",
-                    "Engine - 3000cc Reliable"
-                ]
-            },
-            // ============================================
-            // HONDA CRV 2010
-            // ============================================
-            { 
-                id: 3, 
-                name: "Honda CRV 2010", 
-                price: "KES 1,450,000", 
-                meta: "2010 · 2,400cc · Original Paint · 4WD", 
-                type: "local", 
-                icon: "fa-car",
-                images: [
-                    "images/honda-crv/front.jpeg",
-                    "images/honda-crv/dashboard.jpeg",
-                    "images/honda-crv/back.jpeg",
-                    "images/honda-crv/side.jpeg",
-                    "images/honda-crv/side1.jpeg",
-                    "images/honda-crv/engine.jpeg",
-                    "images/honda-crv/steering.jpeg",
-                    "images/honda-crv/rareside.jpeg",
-                    "images/honda-crv/rareseats.jpeg",
-                    "images/honda-crv/camera.jpeg",
-                    "images/honda-crv/boot.jpeg"
-                ],
-                imageCaptions: [
-                    "Front View - Original Paint",
-                    "Interior - Well Kept",
-                    "Rear View - Clean Condition",
-                    "Side Profile - 4WD Badge",
-                    "Original Paint - No Rework"
-                ]
-            },
-            // ============================================
-            // TOYOTA VITZ RS 2012
-            // ============================================
-            { 
-                id: 4, 
-                name: "Toyota Vitz RS", 
-                price: "KES 900,000", 
-                meta: "2012 · 1,500cc · Sport Edition", 
-                type: "local", 
-                icon: "fa-car",
-                images: [
-                    "images/toyota-vitz/front.jpeg",
-                    "images/toyota-vitz/rareseats.jpeg",
-                    "images/toyota-vitz/back.jpeg",
-                    "images/toyota-vitz/side.jpeg",
-                    "images/toyota-vitz/dashboard.jpeg",
-                    "images/toyota-vitz/side1.jpeg",
-                    "images/toyota-vitz/side2.jpeg",
-                    "images/toyota-vitz/steering.jpeg",
-                    "images/toyota-vitz/rareside.jpeg",
-                    "images/toyota-vitz/engine.jpeg",
-                ],
-                imageCaptions: [
-                    "Front View - RS Sport Look",
-                    "Interior - Compact & Clean",
-                    "Rear View - Sporty Design",
-                    "Side Profile - City Car",
-                    "RS Badge - Sport Edition"
-                ]
-            },
-            // ============================================
-            // TOYOTA RUSH 2012
-            // ============================================
-            { 
-                id: 5, 
-                name: "Toyota Rush", 
-                price: "KES 1,300,000", 
-                meta: "2012 · 1,500cc · 7 Seater · Family SUV", 
-                type: "local", 
-                icon: "fa-caravan",
-                images: [
-                    "images/toyota-rush/front.jpeg",
-                    "images/toyota-rush/steering.jpeg",
-                    "images/toyota-rush/back.jpeg",
-                    "images/toyota-rush/side.jpeg",
-                    "images/toyota-rush/rareseats.jpeg",
-                    "images/toyota-rush/side1.jpeg",
-                    "images/toyota-rush/side2.jpeg",
-                    "images/toyota-rush/sidefront.jpeg",
-                    "images/toyota-rush/dashboard.jpeg",
-                    "images/toyota-rush/boot.jpeg"
-                ],
-                imageCaptions: [
-                    "Front View - Family SUV",
-                    "Interior - Spacious Cabin",
-                    "Rear View - Practical Design",
-                    "Side Profile - Compact SUV",
-                    "Third Row - 7 Seater Configuration"
-                ]
-            }
-        ];
-    }
+    // ALL LOCAL CARS DEFINED DIRECTLY HERE - ALWAYS UP TO DATE
+    const LOCAL_CARS_DATA = [
+        // TOYOTA AXIO 2015
+        { 
+            id: 1, 
+            name: "Toyota Axio 2015 Newshape", 
+            price: "KES 1,400,000", 
+            meta: "2015 · 90,000 km · 1500cc · G Grade", 
+            type: "local", 
+            icon: "fa-car",
+            images: [
+                "images/toyota-axio/main.jpeg",
+                "images/toyota-axio/front.jpeg",
+                "images/toyota-axio/interior.jpeg",
+                "images/toyota-axio/back.jpeg",
+                "images/toyota-axio/side.jpeg",
+                "images/toyota-axio/steering.jpeg"
+            ],
+            imageCaptions: [
+                "Main View - Toyota Axio",
+                "Front View - Clean Exterior",
+                "Interior - Well Maintained",
+                "Rear View - No Accidents",
+                "Side Profile - Straight Body",
+                "Steering Wheel - Original"
+            ]
+        },
+        // TOYOTA PRADO LC4 2007
+        { 
+            id: 2, 
+            name: "Toyota Prado LC4", 
+            price: "KES 2,500,000", 
+            meta: "2007 · 3,000cc · Leather Interior · 4WD", 
+            type: "local", 
+            icon: "fa-truck",
+            images: [
+                "images/toyota-prado/front.jpeg",
+                "images/toyota-prado/frontinterior.jpeg",
+                "images/toyota-prado/rare.jpeg",
+                "images/toyota-prado/side.jpeg",
+                "images/toyota-prado/engine.jpeg"
+            ],
+            imageCaptions: [
+                "Front View - Classic Design",
+                "Leather Interior - Premium Feel",
+                "Rear View - Spacious Boot",
+                "Side Profile - Strong Presence",
+                "Engine - 3000cc Reliable"
+            ]
+        },
+        // HONDA CRV 2010
+        { 
+            id: 3, 
+            name: "Honda CRV 2010", 
+            price: "KES 1,450,000", 
+            meta: "2010 · 2,400cc · Original Paint · 4WD", 
+            type: "local", 
+            icon: "fa-car",
+            images: [
+                "images/honda-crv/front.jpeg",
+                "images/honda-crv/dashboard.jpeg",
+                "images/honda-crv/back.jpeg",
+                "images/honda-crv/side.jpeg",
+                "images/honda-crv/engine.jpeg"
+            ],
+            imageCaptions: [
+                "Front View - Original Paint",
+                "Dashboard - Well Kept",
+                "Rear View - Clean Condition",
+                "Side Profile - 4WD",
+                "Engine - Well Maintained"
+            ]
+        },
+        // TOYOTA VITZ RS 2012
+        { 
+            id: 4, 
+            name: "Toyota Vitz RS", 
+            price: "KES 900,000", 
+            meta: "2012 · 1,500cc · Sport Edition", 
+            type: "local", 
+            icon: "fa-car",
+            images: [
+                "images/toyota-vitz/front.jpeg",
+                "images/toyota-vitz/rareseats.jpeg",
+                "images/toyota-vitz/back.jpeg",
+                "images/toyota-vitz/side.jpeg",
+                "images/toyota-vitz/dashboard.jpeg"
+            ],
+            imageCaptions: [
+                "Front View - RS Sport Look",
+                "Rear Seats - Clean",
+                "Rear View - Sporty Design",
+                "Side Profile - City Car",
+                "Dashboard - Original"
+            ]
+        },
+        // TOYOTA RUSH 2012
+        { 
+            id: 5, 
+            name: "Toyota Rush", 
+            price: "KES 1,300,000", 
+            meta: "2012 · 1,500cc · 7 Seater · Family SUV", 
+            type: "local", 
+            icon: "fa-caravan",
+            images: [
+                "images/toyota-rush/front.jpeg",
+                "images/toyota-rush/steering.jpeg",
+                "images/toyota-rush/back.jpeg",
+                "images/toyota-rush/side.jpeg",
+                "images/toyota-rush/rareseats.jpeg"
+            ],
+            imageCaptions: [
+                "Front View - Family SUV",
+                "Steering Wheel",
+                "Rear View - Practical Design",
+                "Side Profile - Compact SUV",
+                "Third Row - 7 Seater"
+            ]
+        }
+    ];
 
     function loadVehicles() {
-        const stored = localStorage.getItem('wtw_vehicles');
-        if (stored) {
-            vehicles = JSON.parse(stored);
-        } else {
-            vehicles = getDefaultVehicles();
-            localStorage.setItem('wtw_vehicles', JSON.stringify(vehicles));
-        }
+        // DIRECTLY USE THE DATA - NO localStorage
+        vehicles = LOCAL_CARS_DATA;
         renderLocal();
     }
 
@@ -562,7 +517,7 @@
         const container = document.getElementById('localGrid');
         
         if (localCars.length === 0) {
-            container.innerHTML = '<div class="empty-state" style="text-align:center; padding:4rem; background:white; border-radius:20px;"><i class="fas fa-car" style="font-size: 3rem;"></i><h3>No local cars available</h3><p>Add vehicles via admin panel.</p></div>';
+            container.innerHTML = '<div class="empty-state" style="text-align:center; padding:4rem; background:white; border-radius:20px;"><i class="fas fa-car" style="font-size: 3rem;"></i><h3>No local cars available</h3><p>Check back soon for new arrivals!</p></div>';
             return;
         }
 
