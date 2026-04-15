@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WHEELS TO WEALTH | Local Cars</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f0f2f5;
+        }
+
+        :root {
+            --dark: #12121a;
+            --grey: #1e1e2a;
+            --red: #e63946;
+            --white: #ffffff;
+        }
+
+        .header {
+            background: var(--dark);
+            padding: 1.2rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo h1 {
+            color: var(--white);
+            font-size: 1.8rem;
+        }
+
+        .logo span {
+            color: var(--red);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .nav-links a:hover {
+            color: var(--red);
+        }
+
+        .page-title {
+            padding: 2rem 0;
+            background: linear-gradient(135deg, var(--dark), var(--grey));
+            color: var(--white);
+        }
+
+        .page-title h1 {
+            font-size: 2.5rem;
+        }
+
+        .vehicle-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+            padding: 3rem 0;
+        }
+
+        .car-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .car-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .car-img {
+            height: 220px;
+            background: linear-gradient(145deg, #e0e4e8, #c8cdd2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .car-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .car-img i {
+            font-size: 4.5rem;
+            color: #666;
+        }
+
+        .car-info {
+            padding: 1.5rem;
+        }
+
+        .car-name {
+            font-size: 1.4rem;
+            font-weight: 800;
+        }
+
+        .car-price {
+            color: var(--red);
+            font-size: 1.3rem;
+            font-weight: 800;
+            margin: 0.5rem 0;
+        }
+
+        .car-meta {
+            color: #666;
+            font-size: 0.85rem;
+        }
+
+        .badge-local {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            background: #2c6e4f;
+            color: white;
+            margin-top: 0.5rem;
+        }
+
+        .btn-details {
+            margin-top: 1rem;
+            padding: 8px 20px;
+            background: transparent;
+            border: 2px solid var(--red);
+            color: var(--red);
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* GALLERY MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background: var(--white);
+            max-width: 800px;
+            width: 95%;
+            border-radius: 25px;
+            padding: 1.5rem;
+            position: relative;
+            margin: 2rem auto;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .close-modal {
+            position: absolute;
+            right: 20px;
+            top: 15px;
+            font-size: 1.8rem;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .gallery-container {
+            margin-bottom: 1.5rem;
+        }
+
+        .main-image {
+            width: 100%;
+            height: 350px;
+            background: #f0f0f0;
+            border-radius: 15px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .main-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .nav-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0,0,0,0.6);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: 0.3s;
+        }
+
+        .nav-arrow:hover {
+            background: var(--red);
+        }
+
+        .nav-arrow.prev {
+            left: 10px;
+        }
+
+        .nav-arrow.next {
+            right: 10px;
+        }
+
+        .thumbnail-strip {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+
+        .thumbnail {
+            width: 80px;
+            height: 80px;
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: 0.2s;
+            flex-shrink: 0;
+        }
+
+        .thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .thumbnail.active {
+            border-color: var(--red);
+        }
+
+        .thumbnail:hover {
+            transform: scale(1.05);
+        }
+
+        .image-caption {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        .buy-steps {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 15px;
+            margin-top: 1rem;
+        }
+
+        .footer {
+            background: var(--dark);
+            color: #aaa;
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .nav { flex-direction: column; gap: 1rem; }
+            .container { padding: 0 1rem; }
+            .main-image { height: 250px; }
+            .thumbnail { width: 60px; height: 60px; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="container nav">
+        <div class="logo">
+            <h1>WHEELS TO <span>WEALTH</span></h1>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="imports.html">Imported Cars</a></li>
+            <li><a href="local.html" style="color: var(--red);">Local Cars</a></li>
+        </ul>
+    </div>
+</header>
+
+<section class="page-title">
+    <div class="container">
+        <h1><i class="fas fa-map-marker-alt"></i> Certified Local Stock</h1>
+        <p>Trusted, inspected, and ready to drive today.</p>
+    </div>
+</section>
+
+<div class="container">
+    <div id="localGrid" class="vehicle-grid">Loading...</div>
+</div>
+
+<!-- GALLERY MODAL WITH MULTIPLE IMAGES -->
+<div id="carModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        
+        <div class="gallery-container">
+            <div class="main-image" id="mainImageContainer">
+                <img id="mainImage" src="" alt="Car image">
+                <div class="nav-arrow prev" onclick="changeImage(-1)">❮</div>
+                <div class="nav-arrow next" onclick="changeImage(1)">❯</div>
+            </div>
+            <div class="thumbnail-strip" id="thumbnailStrip"></div>
+            <div class="image-caption" id="imageCaption"></div>
+        </div>
+        
+        <h2 id="modalName" style="margin-top: 0.5rem;"></h2>
+        <p><strong>Price:</strong> <span id="modalPrice" style="color: var(--red); font-size: 1.4rem;"></span></p>
+        <p><strong>Specifications:</strong> <span id="modalMeta"></span></p>
+        
+        <div class="buy-steps">
+            <h4><i class="fas fa-shopping-cart"></i> Buying Procedure</h4>
+            <ol style="margin-left: 1.2rem;">
+                <li>Call <strong>0795275404</strong> for viewing appointment</li>
+                <li>Physical inspection & test drive</li>
+                <li>Negotiation & payment</li>
+                <li>Same-day delivery available</li>
+            </ol>
+        </div>
+        <button class="btn-details" style="width:100%; margin-top:1rem;" onclick="window.location.href='tel:0795275404'">Call 0795275404</button>
+    </div>
+</div>
+
+<footer class="footer">
+    <div class="container">
+        <p><i class="fas fa-phone"></i> 0795275404 | sales@wheelstowealth.ke</p>
+    </div>
+</footer>
+
+<script>
+    // ============================================
+    // COMPLETE VEHICLE DATA WITH MULTIPLE IMAGES
+    // ============================================
+    
+    let vehicles = [];
+    let currentCarImages = [];
+    let currentImageIndex = 0;
+    let currentCarId = null;
+
+    function getDefaultVehicles() {
+        return [
+            // ============================================
+            // TOYOTA AXIO 2015
+            // ============================================
+            { 
+                id: 1, 
+                name: "Toyota Axio 2015 Newshape", 
+                price: "KES 1,400,000", 
+                meta: "2015 · 90,000 km · 1500cc · G Grade", 
+                type: "local", 
+                icon: "fa-car",
+                images: [
+                    "images/toyota-axio/main.jpeg",
+                    "images/toyota-axio/front.jpeg",
+                    "images/toyota-axio/interior.jpeg",
+                    "images/toyota-axio/back.jpeg",
+                    "images/toyota-axio/side.jpeg",
+                    "images/toyota-axio/steering.jpeg",
+                    "images/toyota-axio/boot.jpeg",
+                    "images/toyota-axio/side-right.jpeg",
+                    "images/toyota-axio/side-left.jpeg",
+                    "images/toyota-axio/interior-front.jpeg"
+                ],
+                imageCaptions: [
+                    "Dashboard - Low Mileage 90k km",
+                    "Front View - Clean Exterior",
+                    "Interior - Well Maintained",
+                    "Rear View - No Accidents",
+                    "Side Profile - Straight Body",
+                    "Engine - 1500cc Smooth"
+                    
+                ]
+            },
+            // ============================================
+            // TOYOTA PRADO LC4 2007
+            // ============================================
+            { 
+                id: 2, 
+                name: "Toyota Prado LC4", 
+                price: "KES 2,500,000", 
+                meta: "2007 · 3,000cc · Leather Interior · 4WD", 
+                type: "local", 
+                icon: "fa-truck",
+                images: [
+                    "images/toyota-prado/front.jpeg",
+                    "images/toyota-prado/frontinterior.jpeg",
+                    "images/toyota-prado/rare.jpeg",
+                    "images/toyota-prado/side.jpeg",
+                    "images/toyota-prado/rareinterior.jpeg",
+                    "images/toyota-prado/engine.jpeg",
+                    "images/toyota-prado/boot.jpeg",
+                    "images/toyota-prado/side1.jpeg",
+                    "images/toyota-prado/frontside.jpeg",
+                    "images/toyota-prado/dashboard.jpeg"
+                ],
+                imageCaptions: [
+                    "Front View - Classic Design",
+                    "Leather Interior - Premium Feel",
+                    "Rear View - Spacious Boot",
+                    "Side Profile - Strong Presence",
+                    "Leather Seats - Original Condition",
+                    "Engine - 3000cc Reliable"
+                ]
+            },
+            // ============================================
+            // HONDA CRV 2010
+            // ============================================
+            { 
+                id: 3, 
+                name: "Honda CRV 2010", 
+                price: "KES 1,450,000", 
+                meta: "2010 · 2,400cc · Original Paint · 4WD", 
+                type: "local", 
+                icon: "fa-car",
+                images: [
+                    "images/honda-crv/front.jpeg",
+                    "images/honda-crv/dashboard.jpeg",
+                    "images/honda-crv/back.jpeg",
+                    "images/honda-crv/side.jpeg",
+                    "images/honda-crv/side1.jpeg",
+                    "images/honda-crv/engine.jpeg",
+                    "images/honda-crv/steering.jpeg",
+                    "images/honda-crv/rareside.jpeg",
+                    "images/honda-crv/rareseats.jpeg",
+                    "images/honda-crv/camera.jpeg",
+                    "images/honda-crv/boot.jpeg"
+                ],
+                imageCaptions: [
+                    "Front View - Original Paint",
+                    "Interior - Well Kept",
+                    "Rear View - Clean Condition",
+                    "Side Profile - 4WD Badge",
+                    "Original Paint - No Rework"
+                ]
+            },
+            // ============================================
+            // TOYOTA VITZ RS 2012
+            // ============================================
+            { 
+                id: 4, 
+                name: "Toyota Vitz RS", 
+                price: "KES 900,000", 
+                meta: "2012 · 1,500cc · Sport Edition", 
+                type: "local", 
+                icon: "fa-car",
+                images: [
+                    "images/toyota-vitz/front.jpeg",
+                    "images/toyota-vitz/rareseats.jpeg",
+                    "images/toyota-vitz/back.jpeg",
+                    "images/toyota-vitz/side.jpeg",
+                    "images/toyota-vitz/dashboard.jpeg",
+                    "images/toyota-vitz/side1.jpeg",
+                    "images/toyota-vitz/side2.jpeg",
+                    "images/toyota-vitz/steering.jpeg",
+                    "images/toyota-vitz/rareside.jpeg",
+                    "images/toyota-vitz/engine.jpeg",
+                ],
+                imageCaptions: [
+                    "Front View - RS Sport Look",
+                    "Interior - Compact & Clean",
+                    "Rear View - Sporty Design",
+                    "Side Profile - City Car",
+                    "RS Badge - Sport Edition"
+                ]
+            },
+            // ============================================
+            // TOYOTA RUSH 2012
+            // ============================================
+            { 
+                id: 5, 
+                name: "Toyota Rush", 
+                price: "KES 1,300,000", 
+                meta: "2012 · 1,500cc · 7 Seater · Family SUV", 
+                type: "local", 
+                icon: "fa-caravan",
+                images: [
+                    "images/toyota-rush/front.jpeg",
+                    "images/toyota-rush/steering.jpeg",
+                    "images/toyota-rush/back.jpeg",
+                    "images/toyota-rush/side.jpeg",
+                    "images/toyota-rush/rareseats.jpeg",
+                    "images/toyota-rush/side1.jpeg",
+                    "images/toyota-rush/side2.jpeg",
+                    "images/toyota-rush/sidefront.jpeg",
+                    "images/toyota-rush/dashboard.jpeg",
+                    "images/toyota-rush/boot.jpeg"
+                ],
+                imageCaptions: [
+                    "Front View - Family SUV",
+                    "Interior - Spacious Cabin",
+                    "Rear View - Practical Design",
+                    "Side Profile - Compact SUV",
+                    "Third Row - 7 Seater Configuration"
+                ]
+            }
+        ];
+    }
+
+    function loadVehicles() {
+        const stored = localStorage.getItem('wtw_vehicles');
+        if (stored) {
+            vehicles = JSON.parse(stored);
+        } else {
+            vehicles = getDefaultVehicles();
+            localStorage.setItem('wtw_vehicles', JSON.stringify(vehicles));
+        }
+        renderLocal();
+    }
+
+    function renderLocal() {
+        const localCars = vehicles.filter(v => v.type === 'local');
+        const container = document.getElementById('localGrid');
+        
+        if (localCars.length === 0) {
+            container.innerHTML = '<div class="empty-state" style="text-align:center; padding:4rem; background:white; border-radius:20px;"><i class="fas fa-car" style="font-size: 3rem;"></i><h3>No local cars available</h3><p>Add vehicles via admin panel.</p></div>';
+            return;
+        }
+
+        container.innerHTML = localCars.map(car => `
+            <div class="car-card" onclick="showDetails(${car.id})">
+                <div class="car-img">
+                    ${car.images && car.images[0] ? 
+                        `<img src="${car.images[0]}" alt="${escapeHtml(car.name)}" onerror="this.onerror=null; this.parentElement.innerHTML='<i class=\'fas ${car.icon} fa-4x\'></i>'">` : 
+                        `<i class="fas ${car.icon} fa-4x"></i>`
+                    }
+                </div>
+                <div class="car-info">
+                    <div class="car-name">${escapeHtml(car.name)}</div>
+                    <div class="car-price">${escapeHtml(car.price)}</div>
+                    <div class="car-meta">${escapeHtml(car.meta)}</div>
+                    <span class="badge-local"><i class="fas fa-check-circle"></i> Kenya Stock</span>
+                    <div><button class="btn-details">View Details →</button></div>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function showDetails(id) {
+        const car = vehicles.find(v => v.id === id);
+        if (!car) return;
+        
+        currentCarId = id;
+        currentCarImages = car.images || [];
+        currentImageIndex = 0;
+        
+        if (currentCarImages.length === 0) {
+            currentCarImages = ["https://placehold.co/600x400/cccccc/666?text=No+Images"];
+        }
+        
+        document.getElementById('modalName').innerHTML = car.name;
+        document.getElementById('modalPrice').innerHTML = car.price;
+        document.getElementById('modalMeta').innerHTML = car.meta;
+        
+        updateGallery();
+        document.getElementById('carModal').style.display = 'flex';
+    }
+    
+    function updateGallery() {
+        const mainImage = document.getElementById('mainImage');
+        const thumbnailStrip = document.getElementById('thumbnailStrip');
+        const caption = document.getElementById('imageCaption');
+        
+        if (currentCarImages.length > 0) {
+            mainImage.src = currentCarImages[currentImageIndex];
+            mainImage.onerror = function() {
+                this.src = "https://placehold.co/600x400/cccccc/666?text=Image+Not+Found";
+            };
+            
+            const car = vehicles.find(v => v.id === currentCarId);
+            const captions = (car && car.imageCaptions) || [];
+            caption.textContent = captions[currentImageIndex] || `View ${currentImageIndex + 1} of ${currentCarImages.length}`;
+            
+            thumbnailStrip.innerHTML = currentCarImages.map((img, idx) => `
+                <div class="thumbnail ${idx === currentImageIndex ? 'active' : ''}" onclick="setImageIndex(${idx})">
+                    <img src="${img}" alt="Thumbnail ${idx + 1}" onerror="this.src='https://placehold.co/80x80/cccccc/666?text=No+Image'">
+                </div>
+            `).join('');
+        }
+    }
+    
+    function changeImage(direction) {
+        if (currentCarImages.length === 0) return;
+        currentImageIndex += direction;
+        if (currentImageIndex < 0) currentImageIndex = currentCarImages.length - 1;
+        if (currentImageIndex >= currentCarImages.length) currentImageIndex = 0;
+        updateGallery();
+    }
+    
+    function setImageIndex(index) {
+        currentImageIndex = index;
+        updateGallery();
+    }
+    
+    window.changeImage = changeImage;
+    window.setImageIndex = setImageIndex;
+
+    function escapeHtml(str) {
+        if (!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    document.querySelector('.close-modal')?.addEventListener('click', () => {
+        document.getElementById('carModal').style.display = 'none';
+    });
+    window.addEventListener('click', (e) => {
+        const modal = document.getElementById('carModal');
+        if (e.target === modal) modal.style.display = 'none';
+    });
+
+    loadVehicles();
+</script>
+</body>
+</html>

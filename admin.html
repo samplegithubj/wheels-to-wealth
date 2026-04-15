@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel | WHEELS TO WEALTH</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #1a1a2e;
+            color: #fff;
+        }
+
+        :root {
+            --dark: #0f0f1a;
+            --red: #e63946;
+            --green: #2ecc71;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .admin-header {
+            background: var(--dark);
+            padding: 1rem 0;
+            border-bottom: 3px solid var(--red);
+        }
+
+        h1 {
+            font-size: 2rem;
+        }
+
+        h1 span {
+            color: var(--red);
+        }
+
+        .card {
+            background: #16213e;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            font-size: 1rem;
+        }
+
+        button {
+            background: var(--red);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            opacity: 0.9;
+            transform: scale(1.02);
+        }
+
+        .btn-green {
+            background: var(--green);
+        }
+
+        .vehicle-table {
+            width: 100%;
+            background: #0f0f1a;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .vehicle-table th, .vehicle-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #2c3e50;
+        }
+
+        .vehicle-table th {
+            background: var(--red);
+        }
+
+        .delete-btn {
+            background: #c0392b;
+            padding: 5px 15px;
+            font-size: 0.8rem;
+        }
+
+        .warning {
+            background: #e67e22;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 1rem; }
+            .vehicle-table th, .vehicle-table td { padding: 0.5rem; font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="admin-header">
+    <div class="container">
+        <h1>WHEELS TO <span>WEALTH</span> | ADMIN PANEL</h1>
+        <p><i class="fas fa-lock"></i> Restricted Access - Inventory Management</p>
+    </div>
+</header>
+
+<div class="container">
+    <div class="warning">
+        <i class="fas fa-exclamation-triangle"></i> This page is hidden from customers. Use it to manage your vehicle inventory.
+    </div>
+
+    <div class="card">
+        <h2><i class="fas fa-plus-circle"></i> Add New Vehicle</h2>
+        <form id="addVehicleForm">
+            <div class="form-group">
+                <label>Vehicle Name</label>
+                <input type="text" id="carName" placeholder="e.g., BMW X5 M50i" required>
+            </div>
+            <div class="form-group">
+                <label>Price (USD or KES)</label>
+                <input type="text" id="carPrice" placeholder="$89,900 or KES 5,500,000" required>
+            </div>
+            <div class="form-group">
+                <label>Year / Mileage</label>
+                <input type="text" id="carMeta" placeholder="2024 · 15,000 km" required>
+            </div>
+            <div class="form-group">
+                <label>Type</label>
+                <select id="carType">
+                    <option value="import">Imported Car</option>
+                    <option value="local">Local Car</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Icon (FontAwesome class)</label>
+                <input type="text" id="carIcon" value="fa-car">
+            </div>
+            <button type="submit"><i class="fas fa-save"></i> Add Vehicle</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2><i class="fas fa-warehouse"></i> Current Inventory</h2>
+        <div style="overflow-x: auto;">
+            <table class="vehicle-table" id="inventoryTable">
+                <thead>
+                    <tr><th>ID</th><th>Name</th><th>Price</th><th>Specs</th><th>Type</th><th>Action</th></tr>
+                </thead>
+                <tbody id="inventoryBody"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    let vehicles = [];
+
+    function loadInventory() {
+        const stored = localStorage.getItem('wtw_vehicles');
+        if (stored) {
+            vehicles = JSON.parse(stored);
+        } else {
+            vehicles = [
+                { id: 1, name: "BMW i7 M70", price: "$159,900", meta: "2025 · 0 km", type: "import", icon: "fa-car-side" },
+                { id: 2, name: "Mercedes GLE 450", price: "$89,500", meta: "2024 · 8k km", type: "import", icon: "fa-car" },
+                { id: 3, name: "Toyota Land Cruiser V8", price: "KES 12,500,000", meta: "2023 · 28,000 km", type: "local", icon: "fa-truck" },
+                { id: 4, name: "Subaru Forester GT", price: "KES 4,250,000", meta: "2022 · 34,000 km", type: "local", icon: "fa-car" },
+                { id: 5, name: "Mitsubishi Pajero Sport", price: "KES 5,990,000", meta: "2024 · 15,000 km", type: "local", icon: "fa-caravan" },
+                { id: 6, name: "Ford Ranger Raptor", price: "KES 6,800,000", meta: "2023 · 22,000 km", type: "local", icon: "fa-truck-pickup" }
+            ];
+            saveToLocal();
+        }
+        renderTable();
+    }
+
+    function saveToLocal() {
+        localStorage.setItem('wtw_vehicles', JSON.stringify(vehicles));
+    }
+
+    function renderTable() {
+        const tbody = document.getElementById('inventoryBody');
+        if (!tbody) return;
+        
+        tbody.innerHTML = vehicles.map(vehicle => `
+            <tr>
+                <td>${vehicle.id}</td>
+                <td>${escapeHtml(vehicle.name)}</td>
+                <td>${escapeHtml(vehicle.price)}</td>
+                <td>${escapeHtml(vehicle.meta)}</td>
+                <td>${vehicle.type === 'import' ? '🌍 Import' : '🇰🇪 Local'}</td>
+                <td><button class="delete-btn" onclick="deleteVehicle(${vehicle.id})"><i class="fas fa-trash"></i> Delete</button></td>
+            </tr>
+        `).join('');
+    }
+
+    function deleteVehicle(id) {
+        if (confirm('Are you sure you want to remove this vehicle? This action cannot be undone.')) {
+            vehicles = vehicles.filter(v => v.id !== id);
+            saveToLocal();
+            renderTable();
+        }
+    }
+
+    function addVehicle(e) {
+        e.preventDefault();
+        
+        const name = document.getElementById('carName').value.trim();
+        const price = document.getElementById('carPrice').value.trim();
+        const meta = document.getElementById('carMeta').value.trim();
+        const type = document.getElementById('carType').value;
+        let icon = document.getElementById('carIcon').value.trim();
+        
+        if (!name || !price || !meta) {
+            alert('Please fill all fields');
+            return;
+        }
+        
+        if (!icon) icon = 'fa-car';
+        
+        const newId = Math.max(...vehicles.map(v => v.id), 0) + 1;
+        
+        vehicles.push({
+            id: newId,
+            name: name,
+            price: price,
+            meta: meta,
+            type: type,
+            icon: icon
+        });
+        
+        saveToLocal();
+        renderTable();
+        
+        // Clear form
+        document.getElementById('carName').value = '';
+        document.getElementById('carPrice').value = '';
+        document.getElementById('carMeta').value = '';
+        document.getElementById('carIcon').value = 'fa-car';
+        
+        alert(`✅ ${name} has been added to ${type === 'import' ? 'Imported' : 'Local'} inventory.`);
+    }
+
+    function escapeHtml(str) {
+        if (!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    document.getElementById('addVehicleForm')?.addEventListener('submit', addVehicle);
+    
+    loadInventory();
+</script>
+</body>
+</html>

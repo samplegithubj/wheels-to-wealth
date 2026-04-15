@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WHEELS TO WEALTH | Premium Imported Cars</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f0f2f5;
+            color: #1a1a2e;
+        }
+
+        :root {
+            --dark: #12121a;
+            --grey: #1e1e2a;
+            --red: #e63946;
+            --white: #ffffff;
+        }
+
+        .header {
+            background: var(--dark);
+            padding: 1.2rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo h1 {
+            color: var(--white);
+            font-size: 1.8rem;
+        }
+
+        .logo span {
+            color: var(--red);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--red);
+        }
+
+        .page-title {
+            padding: 2rem 0;
+            background: linear-gradient(135deg, var(--dark), var(--grey));
+            color: var(--white);
+        }
+
+        .page-title h1 {
+            font-size: 2.5rem;
+        }
+
+        .vehicle-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+            padding: 3rem 0;
+        }
+
+        .car-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .car-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .car-img {
+            height: 220px;
+            background: linear-gradient(145deg, #e0e4e8, #c8cdd2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .car-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .car-img i {
+            font-size: 4.5rem;
+            color: #666;
+        }
+
+        .car-info {
+            padding: 1.5rem;
+        }
+
+        .car-name {
+            font-size: 1.4rem;
+            font-weight: 800;
+        }
+
+        .car-price {
+            color: var(--red);
+            font-size: 1.3rem;
+            font-weight: 800;
+            margin: 0.5rem 0;
+        }
+
+        .car-meta {
+            color: #666;
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            background: #1e3a5f;
+            color: white;
+        }
+
+        .btn-details {
+            margin-top: 1rem;
+            padding: 8px 20px;
+            background: transparent;
+            border: 2px solid var(--red);
+            color: var(--red);
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-details:hover {
+            background: var(--red);
+            color: var(--white);
+        }
+
+        /* GALLERY MODAL FOR IMPORTS */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background: var(--white);
+            max-width: 800px;
+            width: 95%;
+            border-radius: 25px;
+            padding: 1.5rem;
+            position: relative;
+            margin: 2rem auto;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .close-modal {
+            position: absolute;
+            right: 20px;
+            top: 15px;
+            font-size: 1.8rem;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .gallery-container {
+            margin-bottom: 1.5rem;
+        }
+
+        .main-image {
+            width: 100%;
+            height: 350px;
+            background: #f0f0f0;
+            border-radius: 15px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .main-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .nav-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0,0,0,0.6);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: 0.3s;
+        }
+
+        .nav-arrow:hover {
+            background: var(--red);
+        }
+
+        .nav-arrow.prev {
+            left: 10px;
+        }
+
+        .nav-arrow.next {
+            right: 10px;
+        }
+
+        .thumbnail-strip {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+
+        .thumbnail {
+            width: 80px;
+            height: 80px;
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: 0.2s;
+            flex-shrink: 0;
+        }
+
+        .thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .thumbnail.active {
+            border-color: var(--red);
+        }
+
+        .thumbnail:hover {
+            transform: scale(1.05);
+        }
+
+        .image-caption {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        .buy-steps {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 15px;
+            margin-top: 1rem;
+        }
+
+        .footer {
+            background: var(--dark);
+            color: #aaa;
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem;
+            background: var(--white);
+            border-radius: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .container {
+                padding: 0 1rem;
+            }
+            .main-image {
+                height: 250px;
+            }
+            .thumbnail {
+                width: 60px;
+                height: 60px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="container nav">
+        <div class="logo">
+            <h1>WHEELS TO <span>WEALTH</span></h1>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="imports.html" style="color: var(--red);">Imported Cars</a></li>
+            <li><a href="local.html">Local Cars</a></li>
+        </ul>
+    </div>
+</header>
+
+<section class="page-title">
+    <div class="container">
+        <h1><i class="fas fa-globe"></i> Premium Imports</h1>
+        <p>Directly sourced from global markets. Quality guaranteed with full documentation.</p>
+    </div>
+</section>
+
+<div class="container">
+    <div id="importsGrid" class="vehicle-grid">Loading...</div>
+</div>
+
+<!-- GALLERY MODAL WITH MULTIPLE IMAGES FOR IMPORTS -->
+<div id="carModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        
+        <div class="gallery-container">
+            <div class="main-image" id="mainImageContainer">
+                <img id="mainImage" src="" alt="Car image">
+                <div class="nav-arrow prev" onclick="changeImage(-1)">❮</div>
+                <div class="nav-arrow next" onclick="changeImage(1)">❯</div>
+            </div>
+            <div class="thumbnail-strip" id="thumbnailStrip"></div>
+            <div class="image-caption" id="imageCaption"></div>
+        </div>
+        
+        <h2 id="modalName"></h2>
+        <p><strong>Price:</strong> <span id="modalPrice" style="color: var(--red); font-size: 1.4rem;"></span></p>
+        <p><strong>Specifications:</strong> <span id="modalMeta"></span></p>
+        
+        <div class="buy-steps">
+            <h4><i class="fas fa-shopping-cart"></i> Import Buying Procedure</h4>
+            <ol style="margin-left: 1.2rem;">
+                <li>Call <strong>0795275404</strong> to confirm availability</li>
+                <li>Schedule a test drive (free)</li>
+                <li>Complete payment & documentation</li>
+                <li>Import duties handled by us</li>
+                <li>Free delivery within Nairobi</li>
+            </ol>
+        </div>
+        <button class="btn-details" style="width:100%; margin-top:1rem;" onclick="window.location.href='tel:0795275404'">Call 0795275404 Now</button>
+    </div>
+</div>
+
+<footer class="footer">
+    <div class="container">
+        <p><i class="fas fa-phone"></i> 0795275404 | sales@wheelstowealth.ke</p>
+        <p style="margin-top: 10px; font-size: 0.8rem;">Premium imports from Japan, Germany, UAE & USA</p>
+    </div>
+</footer>
+
+<script>
+    // ============================================
+    // IMPORTED CARS DATA WITH MULTIPLE IMAGES SUPPORT
+    // ============================================
+    
+    let vehicles = [];
+    let currentCarImages = [];
+    let currentImageIndex = 0;
+    let currentCarId = null;
+
+    function getDefaultVehicles() {
+        return [
+            { 
+                id: 1, 
+                name: "BMW i7 M70 xDrive", 
+                price: "$159,900", 
+                meta: "2025 · 0 km · Electric · 650hp", 
+                type: "import", 
+                icon: "fa-car-side",
+                images: [
+                    "images/bmw.jpg",
+                    "images/bmw-i7/interior.jpg",
+                    "images/bmw-i7/back.jpg",
+                    "images/bmw-i7/side.jpg",
+                    "images/bmw-i7/dashboard.jpg"
+                ],
+                imageCaptions: [
+                    "Front View - Iconic Kidney Grille",
+                    "Luxury Interior - Executive Lounge",
+                    "Rear View - LED Light Bar",
+                    "Side Profile - Aerodynamic Design",
+                    "Dashboard - Curved Display Screen"
+                ]
+            },
+            { 
+                id: 2, 
+                name: "Mercedes-AMG GLE 63 S", 
+                price: "$129,500", 
+                meta: "2024 · 8,000 km · V8 Biturbo", 
+                type: "import", 
+                icon: "fa-car",
+                images: [
+                    "images/GLE.jpg",
+                    "images/mercedes-gle/interior.jpg",
+                    "images/mercedes-gle/back.jpg",
+                    "images/mercedes-gle/engine.jpg"
+                ],
+                imageCaptions: [
+                    "Front View - AMG Panamericana Grille",
+                    "Premium Interior - Nappa Leather",
+                    "Rear View - Quad Exhaust",
+                    "Engine - V8 Biturbo 603hp"
+                ]
+            },
+            { 
+                id: 3, 
+                name: "Porsche Cayenne Turbo", 
+                price: "$169,200", 
+                meta: "2025 · 2,000 km · 541hp", 
+                type: "import", 
+                icon: "fa-car",
+                images: [
+                    "images/porsche.jpg",
+                    "images/porsche-cayenne/interior.jpg",
+                    "images/porsche-cayenne/back.jpg",
+                    "images/porsche-cayenne/side.jpg"
+                ],
+                imageCaptions: [
+                    "Front View - Sport Design",
+                    "Sporty Interior - Alcantara",
+                    "Rear View - Active Spoiler",
+                    "Side Profile - Dynamic Lines"
+                ]
+            },
+            { 
+                id: 4, 
+                name: "Audi RS e-tron GT", 
+                price: "$148,990", 
+                meta: "2024 · 3,000 km · Electric · 637hp", 
+                type: "import", 
+                icon: "fa-bolt",
+                images: [
+                    "images/audi.jpg",
+                    "images/audi-etron/interior.jpg",
+                    "images/audi-etron/back.jpg"
+                ],
+                imageCaptions: [
+                    "Front View - Matrix LED Lights",
+                    "Futuristic Interior - Digital Cockpit",
+                    "Rear View - LED Taillights"
+                ]
+            },
+            { 
+                id: 5, 
+                name: "Range Rover Sport", 
+                price: "$142,000", 
+                meta: "2024 · 5,000 km · 3.0L Mild Hybrid", 
+                type: "import", 
+                icon: "fa-caravan",
+                images: [
+                    "images/rangerover.jpg",
+                    "images/range-rover/interior.jpg",
+                    "images/range-rover/back.jpg",
+                    "images/range-rover/side.jpg"
+                ],
+                imageCaptions: [
+                    "Front View - Commanding Presence",
+                    "Luxury Interior - Premium Finish",
+                    "Rear View - Sleek Design",
+                    "Side Profile - Sporty Stance"
+                ]
+            },
+            { 
+                id: 6, 
+                name: "Lexus LX 600", 
+                price: "$138,500", 
+                meta: "2025 · 0 km · 3.5L V6", 
+                type: "import", 
+                icon: "fa-car",
+                images: [
+                    "images/lexus.jpg",
+                    "images/lexus-lx/interior.jpg",
+                    "images/lexus-lx/back.jpg"
+                ],
+                imageCaptions: [
+                    "Front View - Spindle Grille",
+                    "Luxury Interior - Executive Seats",
+                    "Rear View - Full LED Lights"
+                ]
+            }
+        ];
+    }
+
+    function loadVehicles() {
+        const stored = localStorage.getItem('wtw_vehicles');
+        if (stored) {
+            vehicles = JSON.parse(stored);
+        } else {
+            vehicles = getDefaultVehicles();
+            localStorage.setItem('wtw_vehicles', JSON.stringify(vehicles));
+        }
+        renderImports();
+    }
+
+    function renderImports() {
+        const imports = vehicles.filter(v => v.type === 'import');
+        const container = document.getElementById('importsGrid');
+        
+        if (imports.length === 0) {
+            container.innerHTML = '<div class="empty-state"><i class="fas fa-box-open" style="font-size: 3rem;"></i><h3>No imported cars available</h3><p>Check back soon for new arrivals!</p></div>';
+            return;
+        }
+
+        container.innerHTML = imports.map(car => `
+            <div class="car-card" onclick="showDetails(${car.id})">
+                <div class="car-img">
+                    ${car.images && car.images[0] ? 
+                        `<img src="${car.images[0]}" alt="${escapeHtml(car.name)}" onerror="this.onerror=null; this.parentElement.innerHTML='<i class=\'fas ${car.icon} fa-4x\'></i>'">` : 
+                        `<i class="fas ${car.icon} fa-4x"></i>`
+                    }
+                </div>
+                <div class="car-info">
+                    <div class="car-name">${escapeHtml(car.name)}</div>
+                    <div class="car-price">${escapeHtml(car.price)}</div>
+                    <div class="car-meta">${escapeHtml(car.meta)}</div>
+                    <span class="badge"><i class="fas fa-ship"></i> Direct Import</span>
+                    <div><button class="btn-details">View Details →</button></div>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function showDetails(id) {
+        const car = vehicles.find(v => v.id === id);
+        if (!car) return;
+        
+        currentCarId = id;
+        currentCarImages = car.images || [];
+        currentImageIndex = 0;
+        
+        if (currentCarImages.length === 0) {
+            currentCarImages = ["https://placehold.co/600x400/cccccc/666?text=No+Images+Available"];
+        }
+        
+        document.getElementById('modalName').innerHTML = car.name;
+        document.getElementById('modalPrice').innerHTML = car.price;
+        document.getElementById('modalMeta').innerHTML = car.meta;
+        
+        updateGallery();
+        document.getElementById('carModal').style.display = 'flex';
+    }
+    
+    function updateGallery() {
+        const mainImage = document.getElementById('mainImage');
+        const thumbnailStrip = document.getElementById('thumbnailStrip');
+        const caption = document.getElementById('imageCaption');
+        
+        if (currentCarImages.length > 0) {
+            mainImage.src = currentCarImages[currentImageIndex];
+            mainImage.onerror = function() {
+                this.src = "https://placehold.co/600x400/cccccc/666?text=Image+Not+Found";
+            };
+            
+            const car = vehicles.find(v => v.id === currentCarId);
+            const captions = (car && car.imageCaptions) || [];
+            caption.textContent = captions[currentImageIndex] || `View ${currentImageIndex + 1} of ${currentCarImages.length}`;
+            
+            thumbnailStrip.innerHTML = currentCarImages.map((img, idx) => `
+                <div class="thumbnail ${idx === currentImageIndex ? 'active' : ''}" onclick="setImageIndex(${idx})">
+                    <img src="${img}" alt="Thumbnail ${idx + 1}" onerror="this.src='https://placehold.co/80x80/cccccc/666?text=No+Image'">
+                </div>
+            `).join('');
+        }
+    }
+    
+    function changeImage(direction) {
+        if (currentCarImages.length === 0) return;
+        currentImageIndex += direction;
+        if (currentImageIndex < 0) currentImageIndex = currentCarImages.length - 1;
+        if (currentImageIndex >= currentCarImages.length) currentImageIndex = 0;
+        updateGallery();
+    }
+    
+    function setImageIndex(index) {
+        currentImageIndex = index;
+        updateGallery();
+    }
+    
+    window.changeImage = changeImage;
+    window.setImageIndex = setImageIndex;
+
+    function escapeHtml(str) {
+        if (!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    // Modal close
+    document.querySelector('.close-modal')?.addEventListener('click', () => {
+        document.getElementById('carModal').style.display = 'none';
+    });
+    window.addEventListener('click', (e) => {
+        const modal = document.getElementById('carModal');
+        if (e.target === modal) modal.style.display = 'none';
+    });
+
+    loadVehicles();
+</script>
+</body>
+</html>
